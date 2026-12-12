@@ -3,7 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>بوابة معهد العلوم الشرعية</title>
+<title>معهد بريرا للعلوم الشرعية</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0e6b58">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
 <meta name="claude:search" content="بوابة إلكترونية لمعهد علوم شرعية بأربعة فصول وفترتين (مساء للبنات وليل للبنين). تسجيل دخول للطالب والإدارة؛ الطالب يرى نتائجه وحضوره وجدوله والإعلانات، والإدارة تضيف الطلاب وتحضّر وترصد الدرجات وتنشر الإعلانات. نموذج تجريبي يشبه تطبيقات البوابات الطلابية.">
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -84,11 +88,11 @@ function draw(){
  if(!U.me){hd.innerHTML='';nv.innerHTML='';ap.innerHTML=login();return}
  if(U.me.role=='s'&&!me()){hd.innerHTML='';nv.innerHTML='';ap.innerHTML='<div class="card mut login">جارٍ التحميل… إن طال الانتظار فحسابك غير مفعّل لدى الإدارة.<button class="btn" onclick="logout()">خروج</button></div>';return}
  var a=U.me.role=='a',T=a?TA:TS,u=a?0:unread();
- hd.innerHTML='<div><h1>معهد العلوم الشرعية</h1><p>'+(a?'لوحة الإدارة':esc(me().n))+'</p></div><button class="out" onclick="logout()">خروج</button>';
+ hd.innerHTML='<div><h1>معهد بريرا للعلوم الشرعية</h1><p>'+(a?'لوحة الإدارة':esc(me().n))+'</p></div><button class="out" onclick="logout()">خروج</button>';
  nv.innerHTML=T.map(function(t){return '<button class="'+(U.t==t[0]?'on':'')+'" onclick="go(\''+t[0]+'\')">'+t[1]+(t[0]=='news'&&u?'<span class="dot">'+u+'</span>':'')+'</button>'}).join('');
  ap.innerHTML=(a?VA:VS)[U.t]();
 }
-function login(){return '<div class="login"><div style="text-align:center;margin-bottom:18px"><h1 style="font-size:32px">معهد العلوم الشرعية</h1><p class="mut" style="margin:0">سجّل الدخول بالحساب الذي أعطتك إياه الإدارة</p></div><div class="card"><label>اسم المستخدم</label><input id="u" autocapitalize="none" dir="ltr"><label>كلمة المرور</label><input id="p" type="password" dir="ltr"><button class="btn" onclick="doLogin()">دخول</button><div class="err">'+U.err+'</div></div></div>'}
+function login(){return '<div class="login"><div style="text-align:center;margin-bottom:18px"><h1 style="font-size:32px">معهد بريرا للعلوم الشرعية</h1><p class="mut" style="margin:0">سجّل الدخول بالحساب الذي أعطتك إياه الإدارة</p></div><div class="card"><label>اسم المستخدم</label><input id="u" autocapitalize="none" dir="ltr"><label>كلمة المرور</label><input id="p" type="password" dir="ltr"><button class="btn" onclick="doLogin()">دخول</button><div class="err">'+U.err+'</div></div></div>'}
 async function doLogin(){var u=document.getElementById('u').value.trim().toLowerCase(),p=document.getElementById('p').value;
  try{await signInWithEmailAndPassword(auth,u+'@inst.local',p);U.err=''}catch(e){U.err='اسم المستخدم أو كلمة المرور غير صحيحة.';draw()}}
 function logout(){signOut(auth)}
@@ -144,5 +148,6 @@ function addA(){var t=document.getElementById('at').value.trim(),b=document.getE
 function delA(id){if(U.del!==id){U.del=id;draw();return}S.an=S.an.filter(function(a){return a.id!=id});U.del=null;save();draw()}
 Object.assign(window,{go:go,doLogin:doLogin,logout:logout,rm:rm,mark:mark,setG:setG,addA:addA,delA:delA,addS:addS,U:U,draw:draw});draw();
 </script>
+<script>if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(function(){})}</script>
 </body>
 </html>
