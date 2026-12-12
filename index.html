@@ -138,7 +138,10 @@ news:function(){return '<div class="card"><label>عنوان الإعلان</labe
 async function addS(){var n=document.getElementById('n').value.trim();if(!n){document.getElementById('n').focus();return}
  var g=document.getElementById('g').value,sm=+document.getElementById('s').value,i=1001+S.st.filter(function(x){return x.g==g}).length,u=g+i;while(S.st.some(function(x){return x.u==u}))u=g+(++i);
  var p=String(100000+Math.floor(Math.random()*900000));
- try{var a2=initializeApp(cfg,'sec'+Date.now()),au=getAuth(a2);await createUserWithEmailAndPassword(au,u+'@inst.local',p);await signOut(au);await deleteApp(a2)}catch(e){U.msg='تعذّر إنشاء الحساب: '+e.code;draw();return}
+ var a2=initializeApp(cfg,'sec'+Date.now()),au=getAuth(a2),ok=false,code='';
+ for(var k=0;k<40&&!ok;k++){try{await createUserWithEmailAndPassword(au,u+'@inst.local',p);ok=true}catch(e){code=e.code;if(code=='auth/email-already-in-use'){u=g+(++i);while(S.st.some(function(x){return x.u==u}))u=g+(++i)}else break}}
+ try{await signOut(au);await deleteApp(a2)}catch(e){}
+ if(!ok){U.msg='تعذّر إنشاء الحساب: '+code;draw();return}
  S.st.push({id:Date.now(),n:n,u:u,g:g,s:sm});save();U.msg='تم إنشاء الحساب. اسم المستخدم: '+u+' | كلمة المرور: '+p+' (سجّلها الآن، لن تظهر لاحقًا).';draw()}
 function rm(id){if(U.del!==id){U.del=id;draw();return}S.st=S.st.filter(function(x){return x.id!=id});U.del=null;save();draw()}
 function mark(id,v){var k=U.d+'|'+U.g+'|'+U.s;S.att[k]=S.att[k]||{};S.att[k][id]=S.att[k][id]===v?undefined:v;save();draw()}
