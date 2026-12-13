@@ -22,8 +22,8 @@ header{padding:20px 18px 12px;display:flex;justify-content:space-between;align-i
 h1{font:700 26px/1.3 Amiri,serif;margin:0;color:var(--g)}
 header p{margin:0;color:var(--mut);font-size:13px}
 main{padding:0 14px;max-width:760px;margin:auto}
-nav{position:fixed;bottom:0;inset-inline:0;background:var(--nav);border-top:1px solid var(--line);display:flex;padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));z-index:5}
-nav button{flex:1;border:0;background:none;color:var(--mut);font:500 13px "IBM Plex Sans Arabic",sans-serif;padding:10px 1px;border-radius:10px;position:relative}
+nav{position:fixed;bottom:0;inset-inline:0;background:var(--nav);border-top:1px solid var(--line);display:flex;padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));z-index:5;overflow-x:auto}
+nav button{flex:1 0 auto;border:0;background:none;color:var(--mut);font:500 13px "IBM Plex Sans Arabic",sans-serif;padding:10px 8px;border-radius:10px;position:relative;white-space:nowrap}
 nav button.on{background:var(--gs);color:var(--g);font-weight:600}
 .dot{position:absolute;top:2px;inset-inline-start:50%;background:var(--bad);color:#fff;border-radius:99px;font-size:11px;min-width:18px;line-height:18px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
@@ -66,12 +66,12 @@ var app=initializeApp(cfg),auth=getAuth(app),db=initializeFirestore(app,{ignoreU
 var SEM=['الفصل الأول','الفصل الثاني','الفصل الثالث','الفصل الرابع'];
 var SUBJ={1:['التجويد','العقيدة','الفقه','السيرة','اللغة العربية'],2:['التفسير','الحديث','الفقه','العقيدة','النحو'],3:['التفسير','مصطلح الحديث','أصول الفقه','الفقه','النحو'],4:['التفسير','الحديث','أصول الفقه','القواعد الفقهية','البلاغة']};
 function SJ(s){return(S.sj&&S.sj[s])||SUBJ[s]}
-var DAYS=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس'];
+var DAYS=['السبت','الأحد','الاثنين','الثلاثاء','الأربعاء'];
 var GS=[['f','المساء (بنات)'],['m','الليل (بنين)']],SS=SEM.map(function(n,i){return[String(i+1),n]});
 function dt(n){var x=new Date();x.setDate(x.getDate()-n);return x.toISOString().slice(0,10)}
 var S={st:[],att:{},gr:{},an:[]},ref=doc(db,'inst','data'),pubRef=doc(db,'pub','data'),uns=[];
 function er(e){console.error(e)}
-function save(){if(!U.me||U.me.role!='a')return;setDoc(ref,{st:S.st,att:S.att,gr:S.gr}).catch(er);setDoc(pubRef,{an:S.an,sj:S.sj||{}}).catch(er)}
+function save(){if(!U.me||U.me.role!='a')return;setDoc(ref,{st:S.st,att:S.att,gr:S.gr}).catch(er);setDoc(pubRef,{an:S.an,sj:S.sj||{},sch:S.sch||{}}).catch(er)}
 function stuDoc(x){var gr={},at={};SJ(x.s).forEach(function(n){var g=S.gr[x.s+'|'+n];if(g&&g[x.id]!==undefined&&g[x.id]!=='')gr[n]=g[x.id]});
  for(var k in S.att){var q=k.split('|');if(q[1]==x.g&&q[2]==x.s&&S.att[k][x.id]!==undefined)at[q[0]]=S.att[k][x.id]}
  return{n:x.n,g:x.g,s:x.s,gr:gr,at:at}}
@@ -86,7 +86,7 @@ var U={me:null,t:'home',err:'',fg:'all',fs:'0',g:'f',s:'1',d:dt(0),sub:0,del:nul
 function me(){return S.mine?{id:0,u:U.me.u,n:S.mine.n,g:S.mine.g,s:S.mine.s}:undefined}
 function news(s){return S.an.filter(function(a){return a.to=='all'||a.to==s.g})}
 function unread(){var s=me(),sn=seenGet();return news(s).filter(function(a){return a.ts>sn}).length}
-var TA=[['home','الرئيسية'],['stu','الطلاب'],['att','الحضور'],['gr','الدرجات'],['sj','المواد'],['news','الإعلانات']];
+var TA=[['home','الرئيسية'],['stu','الطلاب'],['att','الحضور'],['gr','النتائج'],['sj','المواد'],['sch','الجدول'],['news','الإعلانات']];
 var TS=[['home','الرئيسية'],['res','النتائج'],['att','الحضور'],['sch','الجدول'],['news','الإعلانات']];
 function go(t){U.t=t;U.del=null;U.msg='';if(U.me.role=='s'&&t=='news'){try{localStorage.setItem('seen_'+U.me.u,Date.now())}catch(e){}}draw()}
 function draw(){
@@ -106,7 +106,7 @@ onAuthStateChanged(auth,function(user){
  uns.forEach(function(f){f()});uns=[];U.synced=0;
  if(!user){U.me=null;S={st:[],att:{},gr:{},an:[]};draw();return}
  var u=user.email.split('@')[0];U.me={role:u=='admin'?'a':'s',u:u};U.t='home';
- uns.push(onSnapshot(pubRef,function(d){if(d.exists()){S.an=d.data().an||[];S.sj=d.data().sj||{}}draw()},er));
+ uns.push(onSnapshot(pubRef,function(d){if(d.exists()){S.an=d.data().an||[];S.sj=d.data().sj||{};S.sch=d.data().sch||{}}draw()},er));
  if(u=='admin')uns.push(onSnapshot(ref,function(d){if(d.exists()){var v=d.data();S.st=v.st||[];S.att=v.att||{};S.gr=v.gr||{}}if(!U.synced){U.synced=1;S.st.forEach(function(x){syncId(x.id)})}draw()},er));
  else uns.push(onSnapshot(doc(db,'stu',u),function(d){S.mine=d.exists()?d.data():undefined;draw()},er));
  draw()});
@@ -125,7 +125,8 @@ att:function(){var s=me(),p=pct(s),l=[];
  var a=S.mine.at||{};for(var d in a)l.push([d,a[d]]);
  l.sort(function(a,b){return a[0]<b[0]?1:-1});
  return '<div class="card"><div class="mut">نسبة الحضور</div><div class="big">'+(p.r===null?'—':p.r+'%')+'</div>'+(p.t?'<div class="bar"><i style="width:'+p.r+'%"></i></div><div class="mut" style="margin-top:6px">حضرت '+p.p+' من '+p.t+' محاضرات</div>':'')+'</div><div class="card">'+(l.map(function(x){return '<div class="row"><span>'+x[0]+'</span><span class="tag" style="'+(x[1]?'':'background:var(--bs);color:var(--bad)')+'">'+(x[1]?'حاضر':'غائب')+'</span></div>'}).join('')||'<div class="mut">لا توجد سجلات بعد.</div>')+'</div>'},
-sch:function(){var s=me();return '<div class="card"><strong>'+SEM[s.s-1]+'</strong> · فترة '+shift(s.g)+'<div style="margin-top:6px">'+SJ(s.s).map(function(n,i){return '<div class="row"><span>'+(DAYS[i]||'مادة '+(i+1))+'</span><strong>'+n+'</strong></div>'}).join('')+'</div></div>'},
+sch:function(){var s=me(),m=(S.sch&&S.sch[s.g+'|'+s.s])||{},d=DAYS.filter(function(x){return m[x]&&m[x].trim()});
+ return '<div class="card"><strong>'+SEM[s.s-1]+'</strong> · فترة '+shift(s.g)+'<div style="margin-top:6px">'+(d.map(function(x){return '<div class="row"><span>'+x+'</span><strong style="text-align:left">'+esc(m[x]).split('\n').join('<br>')+'</strong></div>'}).join('')||'<div class="mut">لم تنشر الإدارة الجدول بعد.</div>')+'</div></div>'},
 news:function(){var s=me();return annList(news(s))}};
 function pick(){return '<div class="two"><select onchange="U.g=this.value;draw()">'+opts(GS,U.g)+'</select><select onchange="U.s=this.value;U.sub=0;draw()" style="margin-bottom:12px">'+opts(SS,U.s)+'</select></div>'}
 function cohort(){return S.st.filter(function(x){return x.g==U.g&&x.s==U.s})}
@@ -143,7 +144,8 @@ att:function(){var k=U.d+'|'+U.g+'|'+U.s,a=S.att[k]||{},c=cohort(),pr=0;
 gr:function(){var sj=SJ(U.s),k=U.s+'|'+sj[U.sub],g=S.gr[k]||{},c=cohort();
  var list=c.map(function(x){return '<div class="row"><strong>'+esc(x.n)+'</strong><input class="sc" type="number" min="0" max="100" inputmode="numeric" value="'+(g[x.id]!=null?g[x.id]:'')+'" onchange="setG('+x.id+',this.value)"></div>'}).join('')||'<div class="mut">لا يوجد طلاب في هذه الفترة والفصل.</div>';
  return pick()+'<div class="card"><label>المادة</label><select onchange="U.sub=this.value;draw()">'+opts(sj.map(function(n,i){return[String(i),n]}),String(U.sub))+'</select></div><div class="card">'+list+'</div>'},
-sj:function(){U.es=U.es||'1';var l=SJ(U.es);return '<div class="card"><label>الفصل</label><select onchange="U.es=this.value;U.msg=\'\';draw()">'+opts(SS,U.es)+'</select><label>المواد (مادة في كل سطر)</label><textarea id="sjt" rows="9">'+esc(l.join('\n'))+'</textarea><div class="mut" style="margin-top:6px">تنبيه: تغيير اسم مادة رُصدت لها درجات يُخفي تلك الدرجات، فاحرص على ثبات الأسماء بعد بدء الرصد.</div><button class="btn" onclick="saveSj()">حفظ المواد</button>'+(U.msg?'<div class="mut" style="margin-top:8px">'+esc(U.msg)+'</div>':'')+'</div>'},
+sj:function(){U.es=U.es||'1';var l=SJ(U.es);return '<div class="card"><label>الفصل</label><select onchange="U.es=this.value;U.msg=\'\';U.m2=\'\';draw()">'+opts(SS,U.es)+'</select><label>مواد الفصل — مادة في كل سطر</label><textarea id="sjt" rows="9">'+esc(l.join('\n'))+'</textarea><div class="mut" style="margin-top:6px">تنبيه: تغيير اسم مادة رُصدت لها درجات يُخفي تلك الدرجات، فاحرص على ثبات الأسماء بعد بدء الرصد.</div><button class="btn" onclick="saveSj()">حفظ المواد</button>'+(U.msg?'<div class="mut" style="margin-top:8px">'+esc(U.msg)+'</div>':'')+'</div>'},
+sch:function(){return schCard()},
 news:function(){return '<div class="card"><label>عنوان الإعلان</label><input id="at"><label>النص</label><textarea id="ab" rows="3"></textarea><label>موجّه إلى</label><select id="ato">'+opts([['all','الجميع'],['f','فترة المساء (البنات)'],['m','فترة الليل (البنين)']],'all')+'</select><button class="btn" onclick="addA()">نشر الإعلان</button></div>'+annList(S.an)}};
 async function addS(){var n=document.getElementById('n').value.trim();if(!n){document.getElementById('n').focus();return}
  var g=document.getElementById('g').value,sm=+document.getElementById('s').value,i=1001+S.st.filter(function(x){return x.g==g}).length,u=g+i;while(S.st.some(function(x){return x.u==u}))u=g+(++i);
@@ -160,10 +162,14 @@ function saveSj(){var l=document.getElementById('sjt').value.split('\n').map(fun
  l=l.filter(function(x,i){return l.indexOf(x)==i});
  if(!l.length){U.msg='أدخل مادة واحدة على الأقل.';draw();return}
  S.sj=S.sj||{};S.sj[U.es]=l;U.sub=0;save();U.msg='تم حفظ مواد '+SEM[U.es-1]+'.';draw()}
+function schCard(){U.sg=U.sg||'f';U.es=U.es||'1';var m=(S.sch&&S.sch[U.sg+'|'+U.es])||{};
+ return '<div class="two"><select onchange="U.sg=this.value;U.m2=\'\';draw()">'+opts(GS,U.sg)+'</select><select onchange="U.es=this.value;U.m2=\'\';draw()" style="margin-bottom:12px">'+opts(SS,U.es)+'</select></div><div class="card"><strong>الجدول الأسبوعي</strong><div class="mut">اكتب في كل يوم مادة أو أكثر، كل مادة في سطر. واترك اليوم فارغًا إن لم تكن فيه دراسة.</div>'+DAYS.map(function(d,i){return '<label>'+d+'</label><textarea id="sd'+i+'" rows="3">'+esc(m[d]||'')+'</textarea>'}).join('')+'<button class="btn" onclick="saveSch()">حفظ الجدول</button>'+(U.m2?'<div class="mut" style="margin-top:8px">'+esc(U.m2)+'</div>':'')+'</div>'}
+function saveSch(){var m={};DAYS.forEach(function(d,i){var v=document.getElementById('sd'+i).value.split('\n').map(function(x){return x.trim()}).filter(Boolean).join('\n');if(v)m[d]=v});
+ S.sch=S.sch||{};S.sch[U.sg+'|'+U.es]=m;save();U.m2='تم حفظ الجدول.';draw()}
 function addA(){var t=document.getElementById('at').value.trim(),b=document.getElementById('ab').value.trim();if(!t){document.getElementById('at').focus();return}
  S.an.unshift({id:Date.now(),t:t,b:b,to:document.getElementById('ato').value,d:dt(0),ts:Date.now()});save();draw()}
 function delA(id){if(U.del!==id){U.del=id;draw();return}S.an=S.an.filter(function(a){return a.id!=id});U.del=null;save();draw()}
-Object.assign(window,{go:go,doLogin:doLogin,logout:logout,rm:rm,mark:mark,setG:setG,addA:addA,delA:delA,addS:addS,saveSj:saveSj,U:U,draw:draw});draw();
+Object.assign(window,{go:go,doLogin:doLogin,logout:logout,rm:rm,mark:mark,setG:setG,addA:addA,delA:delA,addS:addS,saveSj:saveSj,saveSch:saveSch,U:U,draw:draw});draw();
 </script>
 <script>if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(function(){})}</script>
 </body>
