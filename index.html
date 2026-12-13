@@ -18,7 +18,7 @@ box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:en
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 "IBM Plex Sans Arabic",system-ui,sans-serif;padding-bottom:84px}
-header{padding:20px 18px 12px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+header{padding:0}
 h1{font:700 26px/1.3 Amiri,serif;margin:0;color:var(--g)}
 header p{margin:0;color:var(--mut);font-size:13px}
 main{padding:0 14px;max-width:760px;margin:auto}
@@ -50,6 +50,19 @@ input,select,textarea{width:100%;padding:10px;border:1px solid var(--line);borde
 .bar{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:var(--g)}
 table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:8px 4px;text-align:center;border-top:1px solid var(--line)}th{color:var(--mut);font-weight:500;border-top:0}
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+svg{width:24px;height:24px;fill:currentColor;flex:none}
+.ban{background:linear-gradient(135deg,#0a5446,#13a285);color:#fff;padding:24px 20px 24px;border-radius:0 0 34px 34px;margin-bottom:18px}
+.ban h1{color:#fff;font-size:27px}.ban p{margin:4px 0 0;color:#d6f3ec;font-size:14px}
+.ann{display:flex;align-items:center;gap:10px;margin-top:16px;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
+.tile{position:relative;border:0;border-radius:22px;aspect-ratio:1/1;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;font:500 14px "IBM Plex Sans Arabic",sans-serif;box-shadow:0 4px 12px rgba(0,0,0,.18)}
+.tile svg{width:42px;height:42px}
+.tile .dot{top:8px;inset-inline-start:auto;inset-inline-end:8px;line-height:20px;min-width:20px;font-size:12px}
+.bar2{display:flex;align-items:center;gap:12px;padding:18px 16px 12px}
+.bar2 strong{font:700 24px Amiri,serif;color:var(--g)}
+.back{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:7px 12px;border-radius:10px;font:500 14px "IBM Plex Sans Arabic",sans-serif}
+nav button{display:flex;flex-direction:column;align-items:center;gap:2px}
+nav svg{width:22px;height:22px}
 </style>
 </head>
 <body>
@@ -89,14 +102,25 @@ function unread(){var s=me(),sn=seenGet();return news(s).filter(function(a){retu
 var TA=[['home','الرئيسية'],['stu','الطلاب'],['att','الحضور'],['gr','النتائج'],['sj','المواد'],['sch','الجدول'],['news','الإعلانات']];
 var TS=[['home','الرئيسية'],['res','النتائج'],['att','الحضور'],['sch','الجدول'],['news','الإعلانات']];
 function go(t){U.t=t;U.del=null;U.msg='';if(U.me.role=='s'&&t=='news'){try{localStorage.setItem('seen_'+U.me.u,Date.now())}catch(e){}}draw()}
+var N='معهد بريرا للعلوم الشرعية';
+var IC={users:'M16 11c1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3 1.34 3 3 3zm-8 0c1.66 0 3-1.34 3-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z',check:'M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zM10 17l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z',star:'M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z',book:'M21 5c-1.11-.35-2.33-.5-3.5-.5-1.95 0-4.05.4-5.5 1.5-1.45-1.1-3.55-1.5-5.5-1.5S2.45 4.9 1 6v14.65c0 .25.25.5.5.5.1 0 .15-.05.25-.05C3.1 20.45 5.05 20 6.5 20c1.95 0 4.05.4 5.5 1.5 1.35-.85 3.8-1.5 5.5-1.5 1.65 0 3.35.3 4.75 1.05.1.05.15.05.25.05.25 0 .5-.25.5-.5V6c-.6-.45-1.25-.75-2-1zm0 13.5c-1.1-.35-2.3-.5-3.5-.5-1.7 0-4.15.65-5.5 1.5V8c1.35-.85 3.8-1.5 5.5-1.5 1.2 0 2.4.15 3.5.5v11.5z',cal:'M19 4h-1V2h-2v2H8V2H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 16H5V10h14v10zM7 12h2v2H7zm4 0h2v2h-2zm4 0h2v2h-2z',mega:'M18 11v2h4v-2h-4zm-2 6.61c.96.71 2.21 1.65 3.2 2.39.4-.53.8-1.07 1.2-1.6-.99-.74-2.24-1.68-3.2-2.4-.4.54-.8 1.08-1.2 1.61zM20.4 5.6c-.4-.53-.8-1.07-1.2-1.6-.99.74-2.24 1.68-3.2 2.4.4.53.8 1.07 1.2 1.6.96-.72 2.21-1.65 3.2-2.4zM4 9a2 2 0 0 0-2 2v2a2 2 0 0 0 2 2h1v4h2v-4h1l5 3V6L8 9H4z',user:'M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z',grid:'M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z'};
+function icon(n){return '<svg viewBox="0 0 24 24"><path d="'+IC[n]+'"/></svg>'}
+var TC={stu:['users','#2563eb'],att:['check','#0d9488'],gr:['star','#16a34a'],res:['star','#2563eb'],sj:['book','#7c3aed'],sch:['cal','#dc2626'],news:['mega','#0891b2'],acc:['user','#ea580c']};
+var TT={stu:'الطلاب',att:'الحضور',gr:'النتائج',res:'النتائج',sj:'المواد',sch:'الجدول',news:'الإعلانات',acc:'حسابي'};
+function banner(){var a=U.me.role=='a',s=a?null:me(),an=(a?S.an:news(s))[0];
+ return '<div class="ban"><h1>'+N+'</h1><p>'+(a?'لوحة الإدارة':esc(s.n)+' · '+shift(s.g)+' · '+SEM[s.s-1])+'</p>'+(an?'<div class="ann">'+icon('mega')+'<span>'+esc(an.t)+'</span></div>':'')+'</div>'}
+function tiles(a,u){var L=a?['stu','att','gr','sj','sch','news']:['res','att','sch','news','acc'];
+ return '<div class="grid" style="padding:0 14px">'+L.map(function(k){var c=TC[k];return '<button class="tile" style="background:'+c[1]+'" onclick="go(\''+k+'\')">'+(k=='news'&&u?'<span class="dot">'+u+'</span>':'')+icon(c[0])+'<span>'+TT[k]+'</span></button>'}).join('')+'</div>'}
+function acc(){var a=U.me.role=='a',s=a?null:me();
+ return '<div class="card"><strong>'+(a?'إدارة المعهد':esc(s.n))+'</strong>'+(a?'':'<div style="margin-top:6px">'+tag(s)+'</div>')+'<div class="mut" style="margin-top:8px">اسم المستخدم: '+esc(U.me.u)+'</div></div><button class="btn" onclick="logout()" style="background:var(--bad);color:#fff">تسجيل الخروج</button>'}
 function draw(){
  var hd=document.getElementById('hd'),nv=document.getElementById('nav'),ap=document.getElementById('app');
  if(!U.me){hd.innerHTML='';nv.innerHTML='';ap.innerHTML=login();return}
  if(U.me.role=='s'&&!me()){hd.innerHTML='';nv.innerHTML='';ap.innerHTML='<div class="card mut login">جارٍ التحميل… إن طال الانتظار فحسابك غير مفعّل لدى الإدارة.<button class="btn" onclick="logout()">خروج</button></div>';return}
- var a=U.me.role=='a',T=a?TA:TS,u=a?0:unread();
- hd.innerHTML='<div><h1>معهد بريرا للعلوم الشرعية</h1><p>'+(a?'لوحة الإدارة':esc(me().n))+'</p></div><button class="out" onclick="logout()">خروج</button>';
- nv.innerHTML=T.map(function(t){return '<button class="'+(U.t==t[0]?'on':'')+'" onclick="go(\''+t[0]+'\')">'+t[1]+(t[0]=='news'&&u?'<span class="dot">'+u+'</span>':'')+'</button>'}).join('');
- ap.innerHTML=(a?VA:VS)[U.t]();
+ var a=U.me.role=='a',u=a?0:unread(),V=a?VA:VS;
+ if(U.t=='home'){hd.innerHTML=banner();ap.innerHTML=tiles(a,u)+'<div style="padding:0 14px">'+V.home()+'</div>'}
+ else{hd.innerHTML='<div class="bar2"><button class="back" onclick="go(\'home\')">→ الرئيسية</button><strong>'+TT[U.t]+'</strong></div>';ap.innerHTML='<div style="padding:0 14px">'+(U.t=='acc'?acc():V[U.t]())+'</div>'}
+ nv.innerHTML=[['home','الرئيسية','grid'],['acc','حسابي','user']].map(function(t){return '<button class="'+(U.t==t[0]?'on':'')+'" onclick="go(\''+t[0]+'\')">'+icon(t[2])+'<span>'+t[1]+'</span></button>'}).join('');
 }
 function login(){return '<div class="login"><div style="text-align:center;margin-bottom:18px"><h1 style="font-size:32px">معهد بريرا للعلوم الشرعية</h1><p class="mut" style="margin:0">سجّل الدخول بالحساب الذي أعطتك إياه الإدارة</p></div><div class="card"><label>اسم المستخدم</label><input id="u" autocapitalize="none" dir="ltr"><label>كلمة المرور</label><input id="p" type="password" dir="ltr"><button class="btn" onclick="doLogin()">دخول</button><div class="err">'+U.err+'</div></div></div>'}
 async function doLogin(){var u=document.getElementById('u').value.trim().toLowerCase(),p=document.getElementById('p').value;
@@ -115,10 +139,7 @@ function marks(s){var g=S.mine.gr||{};return SJ(s.s).map(function(n){return{n:n,
 function avg(s){var v=marks(s).filter(function(m){return m.v!==null});return v.length?Math.round(v.reduce(function(a,m){return a+m.v},0)/v.length):null}
 function annList(l){return l.map(function(a){return '<div class="card"><strong>'+esc(a.t)+'</strong> <span class="tag'+(a.to=='f'?' f':'')+'">'+(a.to=='all'?'للجميع':a.to=='f'?'المساء':'الليل')+'</span><div class="mut" style="margin:2px 0 6px">'+a.d+'</div>'+esc(a.b)+(U.me.role=='a'?'<br><button class="x" onclick="delA('+a.id+')">'+(U.del==a.id?'تأكيد الحذف':'حذف')+'</button>':'')+'</div>'}).join('')||'<div class="card mut">لا توجد إعلانات.</div>'}
 var VS={
-home:function(){var s=me(),p=pct(s),a=avg(s),n=news(s)[0];
- return '<div class="card '+s.g+'"><strong>السلام عليكم، '+esc(s.n)+'</strong><div style="margin-top:6px">'+tag(s)+'</div><div class="mut" style="margin-top:6px">اسم المستخدم: '+esc(s.u)+'</div></div>'+
- '<div class="two"><div class="card"><div class="mut">نسبة الحضور</div><div class="big">'+(p.r===null?'—':p.r+'%')+'</div></div><div class="card"><div class="mut">متوسط الدرجات</div><div class="big">'+(a===null?'—':a)+'</div></div></div>'+
- '<div class="mut" style="margin:4px 2px 8px">آخر إعلان</div>'+(n?annList([n]):'<div class="card mut">لا توجد إعلانات.</div>')},
+home:function(){var s=me(),p=pct(s),a=avg(s);return '<div class="two"><div class="card"><div class="mut">نسبة الحضور</div><div class="big">'+(p.r===null?'—':p.r+'%')+'</div></div><div class="card"><div class="mut">متوسط الدرجات</div><div class="big">'+(a===null?'—':a)+'</div></div></div>'},
 res:function(){var s=me(),m=marks(s),a=avg(s);
  return '<div class="card"><table><tr><th>المادة</th><th>الدرجة</th><th>التقدير</th></tr>'+m.map(function(x){return '<tr><td>'+x.n+'</td><td>'+(x.v===null?'—':x.v)+'</td><td>'+(x.v===null?'لم تُرصد':lab(x.v))+'</td></tr>'}).join('')+'</table></div>'+(a!==null?'<div class="card">المتوسط: <strong>'+a+'</strong> من 100 · '+lab(a)+'</div>':'')},
 att:function(){var s=me(),p=pct(s),l=[];
