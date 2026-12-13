@@ -165,10 +165,10 @@ home:function(){var f=S.st.filter(function(x){return x.g=='f'}).length,m=S.st.fi
  return '<div class="two"><div class="card f"><div class="mut">المساء · بنات</div><div class="big">'+f+'</div></div><div class="card m"><div class="mut">الليل · بنين</div><div class="big">'+m+'</div></div></div><div class="card"><table><tr><th>الفصل</th><th>بنات</th><th>بنين</th><th>المجموع</th></tr>'+r+'</table></div>'+(nn?'<div class="card mut">طلاب بلا فترة وفصل بعد: '+nn+'</div>':'')},
 stu:function(){var l=S.st.filter(function(x){return(U.fg=='all'||(U.fg=='none'?!x.g:x.g==U.fg))&&(U.fs=='0'||x.s==U.fs)});
  var list=l.map(function(x){var ed=U.ed==x.id;
-  return '<div class="row" style="align-items:flex-start"><div style="flex:1"><strong>'+esc(x.n)+'</strong><br>'+tag(x)+(x.m?'<div class="mut">الأم: '+esc(x.m)+'</div>':'')+(x.ph?'<div class="mut" dir="ltr" style="text-align:right">'+esc(x.ph)+(x.gd?' ('+esc(x.gd)+')':'')+'</div>':'')+'<div class="mut" dir="ltr" style="text-align:right">'+esc(x.u)+'</div>'+
-  (ed?'<div class="two" style="margin-top:8px"><select id="eg">'+opts(GS,x.g||'f')+'</select><select id="es">'+opts(SS,String(x.s||1))+'</select></div><div class="two"><button class="btn" onclick="saveEd('+x.id+')">حفظ</button><button class="btn" style="background:var(--line);color:var(--ink)" onclick="U.ed=0;draw()">إلغاء</button></div>':'<button class="x" onclick="U.ed='+x.id+';draw()">'+(x.g?'تعديل الفترة والفصل':'تعيين الفترة والفصل')+'</button>')+
+  return '<div class="row" style="align-items:flex-start"><div style="flex:1"><strong>'+esc(x.n)+'</strong><br>'+tag(x)+(x.m?'<div class="mut">اسم الأم: '+esc(x.m)+'</div>':'')+contacts(x)+'<div class="mut" dir="ltr" style="text-align:right">'+esc(x.u)+'</div>'+
+  (ed?'<label>الاسم الثلاثي</label><input id="en" value="'+esc(x.n)+'"><label>اسم الأم</label><input id="em" value="'+esc(x.m||'')+'"><label>هاتف الأب</label><input id="eph" dir="ltr" inputmode="tel" value="'+esc(x.ph||'')+'"><label>هاتف الأم</label><input id="epm" dir="ltr" inputmode="tel" value="'+esc(x.pm||'')+'"><label>اسم المسؤول</label><input id="egd" value="'+esc(x.gd||'')+'"><label>هاتف المسؤول</label><input id="egp" dir="ltr" inputmode="tel" value="'+esc(x.gp||'')+'"><div class="two" style="margin-top:8px"><select id="eg">'+opts([['','بدون فترة']].concat(GS),x.g||'')+'</select><select id="es">'+opts([['','بدون فصل']].concat(SS),x.s?String(x.s):'')+'</select></div><div class="two"><button class="btn" onclick="saveEd('+x.id+')">حفظ</button><button class="btn" style="background:var(--line);color:var(--ink)" onclick="U.ed=0;draw()">إلغاء</button></div>':'<button class="x" onclick="U.ed='+x.id+';draw()">'+(x.g?'تعديل':'تعيين الفترة والفصل')+'</button>')+
   '</div><button class="x" onclick="rm('+x.id+')">'+(U.del==x.id?'تأكيد الحذف':'حذف')+'</button></div>'}).join('')||'<div class="mut">لا توجد نتائج.</div>';
- return (U.msg?'<div class="card">'+esc(U.msg)+'</div>':'')+'<div class="card"><label>الاسم الثلاثي للطالب/ـة</label><input id="n"><label>اسم الأم</label><input id="m"><label>رقم هاتف الوالدين أو المسؤول عنه</label><input id="ph" inputmode="tel" dir="ltr"><label>اسم المسؤول إن لم يكن مع والديه (اختياري)</label><input id="gd"><button class="btn" onclick="addS()">تسجيل الطالب وإنشاء حسابه</button></div>'+
+ return (U.msg?'<div class="card">'+esc(U.msg)+'</div>':'')+'<div class="card"><label>الاسم الثلاثي للطالب/ـة</label><input id="n"><label>اسم الأم</label><input id="m"><label>رقم هاتف الأب</label><input id="ph" inputmode="tel" dir="ltr"><label>رقم هاتف الأم</label><input id="pm" inputmode="tel" dir="ltr"><label>اسم المسؤول إن لم يكن مع والديه (اختياري)</label><input id="gd"><label>رقم هاتف المسؤول (اختياري)</label><input id="gp" inputmode="tel" dir="ltr"><button class="btn" onclick="addS()">تسجيل الطالب وإنشاء حسابه</button></div>'+
  '<div class="two"><select onchange="U.fg=this.value;draw()">'+opts([['all','كل الفترات'],['none','بدون فترة']].concat(GS),U.fg)+'</select><select onchange="U.fs=this.value;draw()">'+opts([['0','كل الفصول']].concat(SS),U.fs)+'</select></div><div class="card" style="margin-top:12px">'+list+'</div>'},
 att:function(){var k=U.d+'|'+U.g+'|'+U.s,a=S.att[k]||{},c=cohort(),pr=0;
  var list=c.map(function(x){if(a[x.id]===true)pr++;return '<div class="row"><strong>'+esc(x.n)+'</strong><div class="seg"><button class="'+(a[x.id]===true?'p':'')+'" onclick="mark('+x.id+',true)">حاضر</button><button class="'+(a[x.id]===false?'a':'')+'" onclick="mark('+x.id+',false)">غائب</button></div></div>'}).join('')||'<div class="mut">لا يوجد طلاب في هذه الفترة والفصل.</div>';
@@ -192,6 +192,11 @@ function pickT(){var c=myCls();if(!c.length)return '<div class="card mut">لم �
  return '<select onchange="selCls(this.value)" style="margin-bottom:12px">'+opts(c,U.g+'|'+U.s)+'</select>'}
 function selCls(v){var p=v.split('|');U.g=p[0];U.s=p[1];U.sub=0;draw()}
 var VT={home:function(){return ''},att:VA.att,gr:VA.gr,news:function(){return annList(S.an)}};
+function contacts(x){var r='';
+ if(x.ph)r+='<div class="mut">هاتف الأب: <span dir="ltr">'+esc(x.ph)+'</span></div>';
+ if(x.pm)r+='<div class="mut">هاتف الأم: <span dir="ltr">'+esc(x.pm)+'</span></div>';
+ if(x.gd||x.gp)r+='<div class="mut">المسؤول: '+esc(x.gd||'')+(x.gp?' <span dir="ltr">'+esc(x.gp)+'</span>':'')+'</div>';
+ return r}
 async function mkAcct(pre){var all=S.st.concat(S.tc||[]),i=1001+all.filter(function(x){return x.u&&x.u.charAt(0)==pre}).length,u=pre+i,p=String(100000+Math.floor(Math.random()*900000)),code='',ok=false;
  while(all.some(function(x){return x.u==u}))u=pre+(++i);
  var a2=initializeApp(cfg,'sec'+Date.now()),au=getAuth(a2);
@@ -199,11 +204,14 @@ async function mkAcct(pre){var all=S.st.concat(S.tc||[]),i=1001+all.filter(funct
  try{await signOut(au);await deleteApp(a2)}catch(e){}
  return ok?{u:u,p:p}:{err:code}}
 async function addS(){var n=document.getElementById('n').value.trim();if(!n){document.getElementById('n').focus();return}
- var m=document.getElementById('m').value.trim(),ph=document.getElementById('ph').value.trim(),gd=document.getElementById('gd').value.trim();
+ var m=document.getElementById('m').value.trim(),ph=document.getElementById('ph').value.trim(),pm=document.getElementById('pm').value.trim(),gd=document.getElementById('gd').value.trim(),gp=document.getElementById('gp').value.trim();
  var r=await mkAcct('s');if(r.err){U.msg='تعذّر إنشاء الحساب: '+r.err;draw();return}
- var nx={id:Date.now(),n:n,m:m,ph:ph,gd:gd,u:r.u,g:null,s:null};S.st.push(nx);save();syncId(nx.id);
+ var nx={id:Date.now(),n:n,m:m,ph:ph,pm:pm,gd:gd,gp:gp,u:r.u,g:null,s:null};S.st.push(nx);save();syncId(nx.id);
  U.msg='تم تسجيل الطالب. اسم المستخدم: '+r.u+' | كلمة المرور: '+r.p+' (سجّلها الآن، لن تظهر لاحقًا). عيّن فترته وفصله من القائمة أدناه.';draw()}
-function saveEd(id){var x=S.st.filter(function(y){return y.id==id})[0];if(!x)return;x.g=document.getElementById('eg').value;x.s=+document.getElementById('es').value;U.ed=0;save();syncId(id);draw()}
+function saveEd(id){var x=S.st.filter(function(y){return y.id==id})[0];if(!x)return;var v=function(i){return document.getElementById(i).value.trim()};
+ x.n=v('en')||x.n;x.m=v('em');x.ph=v('eph');x.pm=v('epm');x.gd=v('egd');x.gp=v('egp');
+ var g=v('eg'),sm=v('es');if(g&&sm){x.g=g;x.s=+sm}else{x.g=null;x.s=null}
+ U.ed=0;save();syncId(id);draw()}
 async function addT(){var n=document.getElementById('tn').value.trim();if(!n){document.getElementById('tn').focus();return}
  var ph=document.getElementById('tp').value.trim(),r=await mkAcct('t');if(r.err){U.msg='تعذّر إنشاء الحساب: '+r.err;draw();return}
  S.tc=S.tc||[];S.tc.push({id:Date.now(),n:n,ph:ph,u:r.u,k:[]});setDoc(doc(db,'tch',r.u),{n:n}).catch(er);save();
